@@ -1,18 +1,20 @@
 {
   "name": "@refgrow/mcp",
-  "version": "1.0.1",
-  "description": "Model Context Protocol server for Refgrow affiliate program management API",
+  "version": "1.25.0",
+  "mcpName": "io.github.refgrow/mcp",
+  "description": "Refgrow MCP server. Run a partner program for your software from Claude, ChatGPT, Cursor and other MCP clients.",
   "type": "module",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
   "bin": {
     "refgrow-mcp": "dist/index.js",
-    "@refgrow/mcp": "dist/index.js"
+    "mcp": "dist/index.js"
   },
   "scripts": {
     "build": "tsc",
     "dev": "tsc --watch",
     "start": "node dist/index.js",
+    "start:http": "node dist/http.js",
     "prepublishOnly": "npm run build"
   },
   "keywords": [
@@ -29,7 +31,7 @@
   "homepage": "https://refgrow.com",
   "repository": {
     "type": "git",
-    "url": "https://github.com/refgrow/refgrow-mcp"
+    "url": "git+https://github.com/refgrow/refgrow-mcp.git"
   },
   "author": "Alex Belogubov <alexandr.belogubov@gmail.com>",
   "dependencies": {

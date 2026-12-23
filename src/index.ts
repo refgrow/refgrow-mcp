@@ -11,9 +11,8 @@
  *   REFGROW_API_URL  - Base URL (default: https://refgrow.com)
  */
 
-import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
-import { registerTools } from "./tools.js";
+import { createRefgrowServer } from "./server.js";
 import type { RefgrowConfig } from "./types.js";
 
 async function main(): Promise<void> {
@@ -40,14 +39,8 @@ async function main(): Promise<void> {
 
   const config: RefgrowConfig = { apiKey, baseUrl };
 
-  // --- Create and configure MCP server ---
-  const server = new McpServer({
-    name: "refgrow",
-    version: "1.0.0",
-  });
-
-  // Register all Refgrow tools
-  registerTools(server, config);
+  // --- Create the MCP server with all Refgrow tools and prompts ---
+  const server = createRefgrowServer(config);
 
   // --- Connect via stdio transport ---
   const transport = new StdioServerTransport();
@@ -56,7 +49,7 @@ async function main(): Promise<void> {
   // Log to stderr (stdout is reserved for MCP protocol messages)
   console.error("Refgrow MCP Server running on stdio");
   console.error(`  API URL: ${baseUrl}`);
-  console.error(`  API Key: ${apiKey.substring(0, 8)}...`);
+  console.error("  Credentials configured");
 }
 
 main().catch((error) => {
