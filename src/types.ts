@@ -126,4 +126,6 @@ export interface CreateCouponInput {
 export interface RefgrowConfig {
   apiKey: string;
   baseUrl: string;
+  /** True on https://refgrow.com/mcp, where the caller signed in with OAuth; unset for the local stdio server and its API key. */
+  hosted?: boolean;
 }

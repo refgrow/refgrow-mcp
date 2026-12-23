@@ -1,17 +1,34 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.refgrow/mcp",
-  "description": "Model Context Protocol server for Refgrow affiliate program management API",
+  "title": "Refgrow",
+  "description": "The distribution infrastructure for software. Partners, sales and payouts from an AI assistant.",
   "repository": {
     "url": "https://github.com/refgrow/refgrow-mcp",
     "source": "github"
   },
-  "version": "1.3.0",
+  "websiteUrl": "https://refgrow.com/docs/mcp-server",
+  "icons": [
+    {
+      "src": "https://refgrow.com/favicon-96x96.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "96x96"
+      ]
+    }
+  ],
+  "version": "1.25.0",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://refgrow.com/mcp"
+    }
+  ],
   "packages": [
     {
       "registryType": "npm",
       "identifier": "@refgrow/mcp",
-      "version": "1.3.0",
+      "version": "1.25.0",
       "transport": {
         "type": "stdio"
       },
