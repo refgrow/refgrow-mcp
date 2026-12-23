@@ -182,7 +182,7 @@ test('every tool says whether it only reads, and the read-only mark matches what
   }
   assert.equal(methods.size, 52, 'every tool in the source was found');
 
-  for(const op of require("../../../scripts/release/growth.json"))methods.set(op.tool,[op.method]);
+  for(const op of require("./growth.json"))methods.set(op.tool,[op.method]);
   assert.equal(methods.size,tools.length);
   for (const tool of tools) {
     const used = methods.get(tool.name);
